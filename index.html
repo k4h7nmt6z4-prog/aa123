@@ -238,7 +238,7 @@ const f=(n,d=1)=>Number.isFinite(n)?(Math.round(n*10**d)/10**d).toLocaleString('
 let mode='h', current=null;
 // STK500 碳鋼，密度 7.85 g/cm³：每米重 kg/m = (外徑 − 厚度) × 厚度 × 0.024661
 const kgPerM=(d,t)=>(d-t)*t*Math.PI*7.85/1000;
-const PIPES=[{d:42.5,t:2.3},{d:48.4,t:2.3},{d:48.4,t:2.5},{d:48.4,t:3.2}];
+const PIPES=[{d:42.5,t:2.3},{d:48.4,t:2.3},{d:48.4,t:2.5},{d:48.4,t:3.2},{d:60.2,t:3.2}];
 const sel={h:0,d:0,p:0};
 // 三種規格都用「每米重 × 裁切長度」算出重量，回傳目前選取的那一種
 function showKg(pre,lenmm){
