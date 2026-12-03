@@ -120,8 +120,8 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
       <div class="field"><label for="h-type">橫桿頭</label><div class="inp"><select id="h-type">
         <option value="42.5">輕型 42.5</option>
         <option value="49.9" selected>重型 49.9</option>
-        <option value="custom">自訂</option></select></div></div>
-      <div class="field"><label for="h-head">橫桿頭單邊扣除<small>兩端各扣一次</small></label><div class="inp"><input id="h-head" type="number" inputmode="decimal" step="any" value="49.9"><span>mm</span></div></div>
+        <option value="custom">自訂（可輸入至小數 1 位）</option></select></div></div>
+      <div class="field"><label for="h-head">橫桿頭單邊扣除<small>兩端各扣一次</small></label><div class="inp"><input id="h-head" type="number" inputmode="decimal" step="0.1" value="49.9" title="可輸入至小數點後一位，例如 49.8"><span>mm</span></div></div>
     </div>
     <div class="panel">
       <div class="result"><div class="lbl">鐵管裁切長度</div><div class="big" id="h-out">—</div><div class="note">工件長度 − 橫桿頭 × 2</div><div class="wt"><div class="lbl">鐵管重量 · STK500<span style="font-weight:400"> · 點選規格加入清單</span></div><div id="h-wt" role="radiogroup" aria-label="鐵管規格"></div></div></div>
@@ -158,7 +158,7 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
         <option value="82">輕型架 82</option>
         <option value="99">標準架 99</option>
         <option value="103.6">重型架 103.6</option>
-        <option value="custom">自訂</option></select></div><div class="inp" id="d-off-wrap" hidden><input id="d-off" type="number" inputmode="decimal" step="any" value="82" aria-label="自訂單邊扣除"><span>mm</span></div></div></div>
+        <option value="custom">自訂（可輸入至小數 1 位）</option></select></div><div class="inp" id="d-off-wrap" hidden><input id="d-off" type="number" inputmode="decimal" step="0.1" value="82" title="可輸入至小數點後一位，例如 82.5" aria-label="自訂單邊扣除"><span>mm</span></div></div></div>
       <div class="field"><label for="d-end">鉚釘孔到管端加長<small>單邊</small></label><div class="inp"><input id="d-end" type="number" inputmode="decimal" step="any" value="25"><span>mm</span></div></div>
     </div>
     <div class="panel">
@@ -194,7 +194,7 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
       <div class="field"><label for="p-type">橫桿頭<small>單邊扣除，兩端各扣一次</small></label><div class="stack"><div class="inp"><select id="p-type">
         <option value="42.5">輕型 42.5</option>
         <option value="49.9">重型 49.9</option>
-        <option value="custom">自訂</option></select></div><div class="inp" id="p-head-wrap" hidden><input id="p-head" type="number" inputmode="decimal" step="any" value="42.5" aria-label="自訂橫桿頭扣除"><span>mm</span></div></div></div>
+        <option value="custom">自訂（可輸入至小數 1 位）</option></select></div><div class="inp" id="p-head-wrap" hidden><input id="p-head" type="number" inputmode="decimal" step="0.1" value="42.5" title="可輸入至小數點後一位，例如 49.8" aria-label="自訂橫桿頭扣除"><span>mm</span></div></div></div>
       <div class="memo" role="note"><b>備註</b>有歪頭，頭和管中心線不在同一直線時，此算法皆不適用。</div>
     </div>
     <div class="panel">
