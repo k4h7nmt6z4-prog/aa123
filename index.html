@@ -164,14 +164,17 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
     <div class="panel">
       <div class="result"><div class="lbl">鐵管裁切長度</div><div class="big" id="d-out">—</div><div class="wt"><div class="lbl">鐵管重量 · STK500<span style="font-weight:400"> · 點選規格加入清單</span></div><div id="d-wt" role="radiogroup" aria-label="鐵管規格"></div></div></div>
       <ol class="steps" id="d-steps"></ol>
-      <svg class="dia" viewBox="0 0 320 150" aria-hidden="true">
+      <svg class="dia" viewBox="0 0 380 178" role="img" aria-label="斜桿尺寸示意圖，尺寸隨輸入自動更新">
         <rect x="14" y="8" width="12" height="134" rx="3" fill="var(--line)"/><rect x="294" y="8" width="12" height="134" rx="3" fill="var(--line)"/>
         <line x1="52" y1="128" x2="268" y2="22" stroke="var(--mark)" stroke-width="9" stroke-linecap="round"/>
         <circle cx="52" cy="128" r="4" fill="var(--fg)"/><circle cx="268" cy="22" r="4" fill="var(--fg)"/>
         <line x1="52" y1="146" x2="268" y2="146" stroke="var(--muted)" stroke-dasharray="3 3"/>
-        <text x="160" y="140" text-anchor="middle">水平鉚釘距</text>
+        <line x1="318" y1="22" x2="318" y2="128" stroke="var(--muted)" stroke-dasharray="3 3"/>
+        <text x="160" y="140" text-anchor="middle" id="d-diag-w">水平中心距 — mm</text>
+        <text x="160" y="163" text-anchor="middle" id="d-diag-a">水平鉚釘距 — mm</text>
+        <text x="326" y="78" id="d-diag-v">垂直 — mm</text>
         <text x="36" y="118" text-anchor="middle" class="d-offl">82</text><text x="284" y="40" text-anchor="middle" class="d-offl">82</text>
-        <text x="170" y="66" text-anchor="middle">斜邊</text>
+        <text x="170" y="66" text-anchor="middle" id="d-diag-hyp">斜邊</text>
       </svg>
       <p class="warn">算法：水平方向兩端各扣鉚釘孔偏移，垂直距離直接計算斜邊，再兩端各加管端長度。</p>
     </div>
@@ -267,6 +270,10 @@ function calcD(){
   document.querySelectorAll('.d-offl').forEach(t=>t.textContent=f(off));
   const dt=$('d-type').value, frame=dt==='82'?'輕型架':dt==='99'?'標準架':dt==='103.6'?'重型架':'自訂';
   const a=w-off*2, hyp=Math.sqrt(a*a+v*v), cut=hyp+end*2;
+  $('d-diag-w').textContent=`水平中心距 ${f(w)} mm`;
+  $('d-diag-v').textContent=`垂直 ${f(v)} mm`;
+  $('d-diag-a').textContent=`水平鉚釘距 ${f(a)} mm`;
+  $('d-diag-hyp').textContent=`斜邊 ${f(hyp,1)} mm`;
   $('d-out').innerHTML=Number.isFinite(cut)&&a>0?`${f(cut)}<small>mm</small>`:'—';
   $('d-steps').innerHTML=`
    <li><b>水平鉚釘距</b><span>${f(w)} − ${f(off)} − ${f(off)} = ${f(a)}</span></li>
