@@ -119,7 +119,7 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
       <div class="field"><label for="h-od">主架管外徑</label><div class="inp"><select id="h-od"><option value="48.4">Ø48.4 mm</option><option value="60.2">Ø60.2 mm</option></select></div></div>
       <div class="field"><label for="h-type">橫桿頭</label><div class="inp"><select id="h-type">
         <option value="42.5">輕型 42.5</option>
-        <option value="50">重型 50</option>
+        <option value="49.9">重型 49.9</option>
         <option value="custom">自訂</option></select></div></div>
       <div class="field"><label for="h-head">橫桿頭單邊扣除<small>兩端各扣一次</small></label><div class="inp"><input id="h-head" type="number" inputmode="decimal" step="any" value="42.5"><span>mm</span></div></div>
     </div>
@@ -193,7 +193,7 @@ td.x button{border:0;background:transparent;color:var(--muted);cursor:pointer;fo
       <div class="field"><label for="p-od">主架管外徑</label><div class="inp"><select id="p-od"><option value="48.4">Ø48.4 mm</option><option value="60.2">Ø60.2 mm</option></select></div></div>
       <div class="field"><label for="p-type">橫桿頭<small>單邊扣除，兩端各扣一次</small></label><div class="stack"><div class="inp"><select id="p-type">
         <option value="42.5">輕型 42.5</option>
-        <option value="50">重型 50</option>
+        <option value="49.9">重型 49.9</option>
         <option value="custom">自訂</option></select></div><div class="inp" id="p-head-wrap" hidden><input id="p-head" type="number" inputmode="decimal" step="any" value="42.5" aria-label="自訂橫桿頭扣除"><span>mm</span></div></div></div>
       <div class="memo" role="note"><b>備註</b>有歪頭，頭和管中心線不在同一直線時，此算法皆不適用。</div>
     </div>
@@ -254,7 +254,7 @@ function calcH(){
   const c=num('h-c'),od=num('h-od'),hd=num('h-head');
   const clear=c-od, cut=clear-hd*2;
   const typeSel=$('h-type').value;
-  const typeName=typeSel==='42.5'?'輕型':typeSel==='50'?'重型':'自訂';
+  const typeName=typeSel==='42.5'?'輕型':typeSel==='49.9'?'重型':'自訂';
   $('h-out').innerHTML=Number.isFinite(cut)&&cut>0?`${f(cut)}<small>mm</small>`:'—';
   $('h-steps').innerHTML=`
    <li><b>工件長度</b><span>${f(c)} − ${f(od)} = ${f(clear)}</span></li>
@@ -279,7 +279,7 @@ function calcP(){
   const a=num('p-a'),b=num('p-b'),od=num('p-od'),hd=num('p-head');
   const diag=Math.sqrt(a*a+b*b), work=diag-od, cut=work-hd*2, ok=Number.isFinite(cut)&&cut>0;
   $('p-la').textContent=f(a);$('p-lb').textContent=f(b);
-  const pt=$('p-type').value, typeName=pt==='42.5'?'輕型':pt==='50'?'重型':'自訂';
+  const pt=$('p-type').value, typeName=pt==='42.5'?'輕型':pt==='49.9'?'重型':'自訂';
   $('p-out').innerHTML=ok?`${f(cut)}<small>mm</small>`:'—';
   $('p-steps').innerHTML=`
    <li><b>斜邊</b><span>√(${f(a)}² + ${f(b)}²) = √${f(a*a+b*b,0)} = ${f(diag,2)}</span></li>
@@ -304,11 +304,11 @@ function setMode(m){
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
 $('h-od').onchange=calc;$('p-od').onchange=calc;
-$('p-type').onchange=()=>{const v=$('p-type').value,c=v==='custom';$('p-head-wrap').hidden=!c;if(!c){$('p-head').value=v;sel.p=v==='50'?1:0}else $('p-head').focus();calc()};
+$('p-type').onchange=()=>{const v=$('p-type').value,c=v==='custom';$('p-head-wrap').hidden=!c;if(!c){$('p-head').value=v;sel.p=v==='49.9'?1:0}else $('p-head').focus();calc()};
 document.querySelectorAll('#p-presets button').forEach(b=>b.onclick=()=>{$('p-a').value=b.dataset.a;$('p-b').value=b.dataset.b;calc()});
-$('h-type').onchange=()=>{const v=$('h-type').value;if(v!=='custom'){$('h-head').value=v;sel.h=v==='50'?1:0}calc()};
+$('h-type').onchange=()=>{const v=$('h-type').value;if(v!=='custom'){$('h-head').value=v;sel.h=v==='49.9'?1:0}calc()};
 $('d-type').onchange=()=>{const v=$('d-type').value,c=v==='custom';$('d-off-wrap').hidden=!c;if(!c)$('d-off').value=v;else $('d-off').focus();calc()};
-$('h-head').addEventListener('input',()=>{const v=$('h-head').value;$('h-type').value=(v==='42.5'||v==='50')?v:'custom'});
+$('h-head').addEventListener('input',()=>{const v=$('h-head').value;$('h-type').value=(v==='42.5'||v==='49.9')?v:'custom'});
 document.querySelectorAll('#h-presets button').forEach(b=>b.onclick=()=>{$('h-c').value=b.dataset.c;calc()});
 document.querySelectorAll('#d-presets button').forEach(b=>b.onclick=()=>{$('d-w').value=b.dataset.w;$('d-v').value=b.dataset.v;calc()});
 
